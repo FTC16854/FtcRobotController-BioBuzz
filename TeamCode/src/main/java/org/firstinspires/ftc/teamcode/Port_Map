@@ -6,7 +6,7 @@ Motor Ports                    Configuration Names           Color
     3   LB Motor                lb_drive                    dark green
 
 Servo Ports
-    0   ballloder               ballloder                   white & pink
+    0   pollenBallloder         pollen_ballloder                   white & pink
     1
     2   tinylight               tinylight                   brown & red
     3

@@ -232,17 +232,18 @@ public class ParentOpMode extends LinearOpMode {
 
     }
 
-    public boolean flywheelButton(){
+    public boolean IMU_reset_button(){return gamepad1.back;}
+    public boolean couterresetbutton(){return gamepad1.left_stick_button;}
+    public boolean pollenFlywheelButton(){
         return gamepad1.x;
     }
-    public boolean shooterspeedupbutton(){return gamepad1.dpad_up;}
-    public boolean shooterslowdownbutton(){return gamepad1.dpad_down;}
+    public boolean pollenShooterSpeedUpButton(){return gamepad1.dpad_up;}
+    public boolean pollenShooterSlowDownButton(){return gamepad1.dpad_down;}
     public boolean intakeButton(){return gamepad1.right_trigger_pressed;}
     public boolean intakeButtonrevers(){return gamepad1.left_trigger_pressed;}
+    public boolean pollenBallloderButton(){return gamepad1.right_bumper;}
 
-    public boolean ballloderButton(){return gamepad1.right_bumper;}
 
-    public boolean couterresetbutton(){return gamepad1.left_stick_button;}
 
     /****************************/
     // Emergency Stop Functions
@@ -308,16 +309,16 @@ public class ParentOpMode extends LinearOpMode {
         double TargetRPM=((targetVelocity)/(PPR))*(60);
         double RPM=((pollen_shoooter.getVelocity())/(PPR))*(60);
 
-        if (flywheelButton()){
+        if (pollenFlywheelButton()){
             pollen_shoooter.setVelocity(targetVelocity);
         }
         else {
             pollen_shoooter.setVelocity(0);
         }
 
-        if (shooterspeedupbutton()) {
+        if (pollenShooterSpeedUpButton()) {
             targetVelocity = targetVelocity +5;
-        } else if (shooterslowdownbutton()) {
+        } else if (pollenShooterSlowDownButton()) {
             targetVelocity = targetVelocity -5;
         }
 
@@ -343,7 +344,7 @@ public class ParentOpMode extends LinearOpMode {
     }
 
     public void launchr(){
-        if (ballloderButton()){
+        if (pollenBallloderButton()){
             ballloder.setPower(ballloderspeed);
         }
         else {
@@ -432,6 +433,16 @@ public class ParentOpMode extends LinearOpMode {
     */
 
 
+    }
+
+    public void resetIMU(){
+        pinpoint.recalibrateIMU();
+    }
+
+    public void resetIMU_manual(){
+        if(IMU_reset_button()){
+            resetIMU();
+        }
     }
 
     public void moveterack(){
