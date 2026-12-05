@@ -1,20 +1,20 @@
 Control Hub
 Motor Ports                    Configuration Names           Color
-    0   RF Motor                rf_drive
-    1   RB Motor                rb_drive
-    2   LF Motor                lf_drive
-    3   LB Motor                lb_drive
+    0   RF Motor                rf_drive                    dark green
+    1   RB Motor                rb_drive                    dark brown
+    2   LF Motor                lf_drive                    light green
+    3   LB Motor                lb_drive                    dark green
 
 Servo Ports
-    0   ballloder               ballloder
+    0   ballloder               ballloder                   white & pink
     1
-    2   tinylight               tinylight
+    2   tinylight               tinylight                   brown & red
     3
     4
     5
 
 Digital Channels
-    0   countSwitch              count_switch
+    0   countSwitch              count_switch             grey
     1
     2
     3
@@ -30,9 +30,9 @@ I2C Ports
 ---------------------------------------------------------
 Expansion Hub
 Motor Ports                    Configuration Names   color
-    0   Shoter                  shouter
-    1   intake                  intake
-    2
+    0   intake                  intake               blue
+    1   pollen_shoooter         pollen_shouter       pink
+    2   nector_shooter          nectar_shoter        red
     3
 
 Servo Ports

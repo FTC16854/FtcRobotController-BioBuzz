@@ -78,7 +78,8 @@ public class ParentOpMode extends LinearOpMode {
     private DcMotor leftback = null;
 
     private DcMotor intake = null;
-    private DcMotorEx Shoter = null;
+    private DcMotorEx pollen_shoooter = null;
+    private DcMotorEx nectar_shooter = null;
 
     private CRServo ballloder = null;
 
@@ -133,8 +134,8 @@ public class ParentOpMode extends LinearOpMode {
 
 
         intake = hardwareMap. get(DcMotor.class,"intake");
-        Shoter = hardwareMap. get (DcMotorEx.class,"shouter");
-
+        pollen_shoooter = hardwareMap. get (DcMotorEx.class,"pollen_shouter");
+        nectar_shooter = hardwareMap. get (DcMotorEx.class,"nectar_shoter");
         ballloder = hardwareMap. get(CRServo.class,"ballloder");
 
         countSwitch = hardwareMap. get (DigitalChannel.class, "count_switch");
@@ -142,7 +143,7 @@ public class ParentOpMode extends LinearOpMode {
 
 
         //Set motor run modes
-        Shoter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        pollen_shoooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         //Set Motor  and servo Directions
         rightFront.setDirection(DcMotor.Direction.REVERSE);
@@ -150,7 +151,7 @@ public class ParentOpMode extends LinearOpMode {
         leftfrunt.setDirection(DcMotor.Direction.FORWARD);
         leftback.setDirection(DcMotor.Direction.FORWARD);
         intake.setDirection(DcMotor.Direction.FORWARD);
-        Shoter.setDirection(DcMotor.Direction.FORWARD);
+        pollen_shoooter.setDirection(DcMotor.Direction.FORWARD);
         ballloder.setDirection(DcMotorSimple.Direction.FORWARD);
 
         //Set brake or coast modes.
@@ -158,7 +159,7 @@ public class ParentOpMode extends LinearOpMode {
         rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         leftback.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         leftfrunt.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        Shoter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        pollen_shoooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         //Set Digital I/O Modes
@@ -305,13 +306,13 @@ public class ParentOpMode extends LinearOpMode {
 
     public void RunShoter(){
         double TargetRPM=((targetVelocity)/(PPR))*(60);
-        double RPM=((Shoter.getVelocity())/(PPR))*(60);
+        double RPM=((pollen_shoooter.getVelocity())/(PPR))*(60);
 
         if (flywheelButton()){
-            Shoter.setVelocity(targetVelocity);
+            pollen_shoooter.setVelocity(targetVelocity);
         }
         else {
-            Shoter.setVelocity(0);
+            pollen_shoooter.setVelocity(0);
         }
 
         if (shooterspeedupbutton()) {
@@ -320,7 +321,7 @@ public class ParentOpMode extends LinearOpMode {
             targetVelocity = targetVelocity -5;
         }
 
-        telemetry.addData("velocity", Shoter.getVelocity());
+        telemetry.addData("velocity", pollen_shoooter.getVelocity());
         telemetry.addData("target velocity", targetVelocity);
         telemetry.addData("RPM",RPM);
         telemetry.addData("Target RPM",TargetRPM);
