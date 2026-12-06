@@ -62,7 +62,6 @@ public class tanckderive extends ParentOpMode {
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
 
-
             tankdrive(left_sticky_y(),right_sticky_y());
             resetIMU_manual();
 

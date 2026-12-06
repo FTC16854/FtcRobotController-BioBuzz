@@ -33,10 +33,8 @@ import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -81,7 +79,8 @@ public class ParentOpMode extends LinearOpMode {
     private DcMotorEx pollen_shoooter = null;
     private DcMotorEx nectar_shooter = null;
 
-    private CRServo ballloder = null;
+    private Servo pollenGate = null;
+    private Servo nectarGate = null;
 
     private DigitalChannel countSwitch = null;
 
@@ -93,10 +92,13 @@ public class ParentOpMode extends LinearOpMode {
     //put global variables here...
 
     //Shooter Variables
-    double targetVelocity =1000;//pulses per second
+    double pollentargetVelocity =1000;//pulses per second
+    double nectartargetVelocity=1000;
+
     double PPR=28;//pulses per revolution
 
-    double ballloderspeed=0.8;
+    double pollengateop=0.8;
+    double pollengateCl=0;
 
     //Intake
     double speedintake=0.7;
@@ -129,17 +131,20 @@ public class ParentOpMode extends LinearOpMode {
         // step (using the FTC Driver Station app or Driver Hub).
         rightFront = hardwareMap.get(DcMotor.class, "rf_drive");
         rightBack = hardwareMap.get(DcMotor.class, "rb_drive");
-        leftback = hardwareMap. get(DcMotor.class,"lb_drive");
-        leftfrunt = hardwareMap. get(DcMotor.class,"lf_drive");
+        leftback = hardwareMap.get(DcMotor.class,"lb_drive");
+        leftfrunt = hardwareMap.get(DcMotor.class,"lf_drive");
 
 
-        intake = hardwareMap. get(DcMotor.class,"intake");
-        pollen_shoooter = hardwareMap. get (DcMotorEx.class,"pollen_shouter");
-        nectar_shooter = hardwareMap. get (DcMotorEx.class,"nectar_shoter");
-        ballloder = hardwareMap. get(CRServo.class,"ballloder");
+        intake = hardwareMap.get(DcMotor.class,"intake");
+        pollen_shoooter = hardwareMap.get(DcMotorEx.class,"pollen_shouter");
+        nectar_shooter = hardwareMap.get(DcMotorEx.class,"nectar_shoter");
 
-        countSwitch = hardwareMap. get (DigitalChannel.class, "count_switch");
-        tinylight = hardwareMap.get (Servo.class,"tinylight");
+        pollenGate = hardwareMap.get(Servo.class,"pollen_gate");
+        nectarGate = hardwareMap.get(Servo.class,"nectar_gate");
+
+
+        countSwitch = hardwareMap.get(DigitalChannel.class, "count_switch");
+        tinylight = hardwareMap.get(Servo.class,"tinylight");
 
 
         //Set motor run modes
@@ -150,9 +155,12 @@ public class ParentOpMode extends LinearOpMode {
         rightBack.setDirection(DcMotor.Direction.REVERSE);
         leftfrunt.setDirection(DcMotor.Direction.FORWARD);
         leftback.setDirection(DcMotor.Direction.FORWARD);
+
         intake.setDirection(DcMotor.Direction.FORWARD);
         pollen_shoooter.setDirection(DcMotor.Direction.FORWARD);
-        ballloder.setDirection(DcMotorSimple.Direction.FORWARD);
+
+        pollenGate.setDirection(Servo.Direction.FORWARD);
+        nectarGate.setDirection(Servo.Direction.REVERSE);
 
         //Set brake or coast modes.
         rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE); //BRAKE or FLOAT (Coast)
@@ -237,11 +245,17 @@ public class ParentOpMode extends LinearOpMode {
     public boolean pollenFlywheelButton(){
         return gamepad1.x;
     }
+    public boolean nectarFlywheelButton(){
+        return gamepad1.b;
+    }
     public boolean pollenShooterSpeedUpButton(){return gamepad1.dpad_up;}
+    public boolean nectarShooterSpeedUpButton(){return gamepad1.dpad_right;}
     public boolean pollenShooterSlowDownButton(){return gamepad1.dpad_down;}
+    public boolean nectarShooterSlowDownButton(){return gamepad1.dpad_left;}
     public boolean intakeButton(){return gamepad1.right_trigger_pressed;}
     public boolean intakeButtonrevers(){return gamepad1.left_trigger_pressed;}
     public boolean pollenBallloderButton(){return gamepad1.right_bumper;}
+    public boolean nectarBallloderButton(){return gamepad1.left_bumper;}
 
 
 
@@ -305,29 +319,47 @@ public class ParentOpMode extends LinearOpMode {
     /*****************************/
     //More Methods (Functions)
 
-    public void RunShoter(){
-        double TargetRPM=((targetVelocity)/(PPR))*(60);
-        double RPM=((pollen_shoooter.getVelocity())/(PPR))*(60);
+    public void RunShoter() {
+        double pTargetRPM = ((pollentargetVelocity) / (PPR)) * (60);
+        double pRPM = ((pollen_shoooter.getVelocity()) / (PPR)) * (60);
 
-        if (pollenFlywheelButton()){
-            pollen_shoooter.setVelocity(targetVelocity);
-        }
-        else {
+        double nTargetRPM = ((nectartargetVelocity) / (PPR)) * (60);
+        double nRPM = ((nectar_shooter.getVelocity()) / (PPR)) * (60);
+
+        if (pollenFlywheelButton()) {
+            pollen_shoooter.setVelocity(pollentargetVelocity);
+        } else {
             pollen_shoooter.setVelocity(0);
         }
-
-        if (pollenShooterSpeedUpButton()) {
-            targetVelocity = targetVelocity +5;
-        } else if (pollenShooterSlowDownButton()) {
-            targetVelocity = targetVelocity -5;
+        if (nectarFlywheelButton()) {
+            nectar_shooter.setVelocity(nectartargetVelocity);
+        } else {
+            nectar_shooter.setVelocity(0);
         }
 
-        telemetry.addData("velocity", pollen_shoooter.getVelocity());
-        telemetry.addData("target velocity", targetVelocity);
-        telemetry.addData("RPM",RPM);
-        telemetry.addData("Target RPM",TargetRPM);
-    }
 
+        if (pollenShooterSpeedUpButton()) {
+            pollentargetVelocity = pollentargetVelocity + 5;
+        } else if (pollenShooterSlowDownButton()) {
+            pollentargetVelocity = pollentargetVelocity - 5;
+        }
+        if (nectarShooterSpeedUpButton()) {
+            nectartargetVelocity = nectartargetVelocity + 5;
+        } else if (nectarShooterSlowDownButton()) {
+            nectartargetVelocity = nectartargetVelocity - 5;
+        }
+
+
+        telemetry.addData("p velocity", pollen_shoooter.getVelocity());
+        telemetry.addData("p target velocity", pollentargetVelocity);
+        telemetry.addData("p RPM", pRPM);
+        telemetry.addData("p Target RPM", pTargetRPM);
+
+        telemetry.addData("n velocity", nectar_shooter.getVelocity());
+        telemetry.addData("n target velocity", nectartargetVelocity);
+        telemetry.addData("n RPM", pRPM);
+        telemetry.addData("n Target RPM", pTargetRPM);
+    }
     public void intakeBoss(){
         if(intakeButton()){
             intake.setPower(speedintake);
@@ -345,11 +377,14 @@ public class ParentOpMode extends LinearOpMode {
 
     public void launchr(){
         if (pollenBallloderButton()){
-            ballloder.setPower(ballloderspeed);
+            pollenGate.setPosition(pollengateop);
         }
         else {
-            ballloder.setPower(0);
+            pollenGate.setPosition(pollengateCl);
         }
+
+
+
     }
 
     public void BallCounter(){
