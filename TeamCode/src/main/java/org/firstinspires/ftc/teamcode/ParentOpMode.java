@@ -35,6 +35,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -81,6 +82,8 @@ public class ParentOpMode extends LinearOpMode {
 
     private Servo pollenGate = null;
     private Servo nectarGate = null;
+    private Servo flowerExtracterL = null;
+    private Servo flowerExtracterR = null;
 
     private DigitalChannel countSwitch = null;
 
@@ -97,8 +100,17 @@ public class ParentOpMode extends LinearOpMode {
 
     double PPR=28;//pulses per revolution
 
-    double pollengateop=0.8;
-    double pollengateCl=0;
+    double pollengateop=0;
+    double pollengateCl=0.2;
+
+    double nectargateop=0.07;
+    double nectargateCl=0.0;
+
+    //Flower extractor
+    double flowerPowerup=0;
+    double flowerPowerdown=0.5;
+    double flowerPowerPose= flowerPowerup;
+
 
     //Intake
     double speedintake=0.7;
@@ -119,12 +131,12 @@ public class ParentOpMode extends LinearOpMode {
     //light colors
     double blue= 0.611;
     double green= 0.500;
-    double red= 0.277;
+    double red= 0.288;
     double yellow= 0.388;
     double orange= 0.333;
     double violet= 0.722;
-    double white= 1.0;
-    double off= 0.0;
+    double white = 1.0;
+    double off = 0.0;
     public void initialize(){
         // Initialize the hardware variables. Note that the strings used here as parameters
         // to 'get' must correspond to the names assigned during the robot configuration
@@ -142,6 +154,8 @@ public class ParentOpMode extends LinearOpMode {
         pollenGate = hardwareMap.get(Servo.class,"pollen_gate");
         nectarGate = hardwareMap.get(Servo.class,"nectar_gate");
 
+        flowerExtracterL = hardwareMap.get (Servo.class,"left_extracter");
+        flowerExtracterR = hardwareMap.get (Servo.class,"right_extracter");
 
         countSwitch = hardwareMap.get(DigitalChannel.class, "count_switch");
         tinylight = hardwareMap.get(Servo.class,"tinylight");
@@ -151,16 +165,20 @@ public class ParentOpMode extends LinearOpMode {
         pollen_shoooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         //Set Motor  and servo Directions
-        rightFront.setDirection(DcMotor.Direction.REVERSE);
-        rightBack.setDirection(DcMotor.Direction.REVERSE);
-        leftfrunt.setDirection(DcMotor.Direction.FORWARD);
-        leftback.setDirection(DcMotor.Direction.FORWARD);
+        rightFront.setDirection(DcMotor.Direction.FORWARD);
+        rightBack.setDirection(DcMotor.Direction.FORWARD);
+        leftfrunt.setDirection(DcMotor.Direction.REVERSE);
+        leftback.setDirection(DcMotor.Direction.REVERSE);
 
         intake.setDirection(DcMotor.Direction.FORWARD);
         pollen_shoooter.setDirection(DcMotor.Direction.FORWARD);
+        nectar_shooter.setDirection(DcMotor.Direction.REVERSE);
 
-        pollenGate.setDirection(Servo.Direction.FORWARD);
+        pollenGate.setDirection(Servo.Direction.REVERSE);
         nectarGate.setDirection(Servo.Direction.REVERSE);
+
+        flowerExtracterL.setDirection(Servo.Direction.REVERSE);
+        flowerExtracterR.setDirection(Servo.Direction.FORWARD);
 
         //Set brake or coast modes.
         rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE); //BRAKE or FLOAT (Coast)
@@ -168,6 +186,7 @@ public class ParentOpMode extends LinearOpMode {
         leftback.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         leftfrunt.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         pollen_shoooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        nectar_shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         //Set Digital I/O Modes
@@ -256,8 +275,8 @@ public class ParentOpMode extends LinearOpMode {
     public boolean intakeButtonrevers(){return gamepad1.left_trigger_pressed;}
     public boolean pollenBallloderButton(){return gamepad1.right_bumper;}
     public boolean nectarBallloderButton(){return gamepad1.left_bumper;}
-
-
+    public boolean flower_upbutton(){return gamepad2.dpad_up;}
+    public boolean flower_downbutton(){return gamepad2.dpad_down;}
 
     /****************************/
     // Emergency Stop Functions
@@ -361,7 +380,7 @@ public class ParentOpMode extends LinearOpMode {
         telemetry.addData("n Target RPM", pTargetRPM);
     }
     public void intakeBoss(){
-        if(intakeButton()){
+        if(intakeButton()&&ballcount<4){
             intake.setPower(speedintake);
             telemetry.addData("Intake:", speedintake);
         } else if (intakeButtonrevers()) {
@@ -382,10 +401,28 @@ public class ParentOpMode extends LinearOpMode {
         else {
             pollenGate.setPosition(pollengateCl);
         }
+        if (nectarBallloderButton()){
+            nectarGate.setPosition(nectargateop);
+        }
+        else {
+            nectarGate.setPosition(nectargateCl);
+        }
+    }
 
+    public void flower_leever(){
 
+        if (flower_upbutton()) {
+            flowerPowerPose=flowerPowerup;
+        }
+        else if (flower_downbutton()){
+            flowerPowerPose=flowerPowerdown;
+        }
+
+        flowerExtracterL.setPosition(flowerPowerPose);
 
     }
+
+
 
     public void BallCounter(){
         currentSwitchState = countSwitch.getState();

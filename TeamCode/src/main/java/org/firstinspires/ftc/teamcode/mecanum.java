@@ -62,6 +62,7 @@ public class mecanum extends ParentOpMode {
             intakeBoss();
             RunShoter();
             launchr();
+            flower_leever();
 
             checkEmergencyStop(); // Stops motors and Terminates if buttons are pressed
 
