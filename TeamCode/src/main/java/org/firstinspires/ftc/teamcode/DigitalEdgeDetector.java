@@ -19,7 +19,7 @@ public class DigitalEdgeDetector {
     }
 
 
-    // Call once per loop to kep track of state
+    // Call once per loop to keep track of state
     public void update() {
         previousState = channel.getState();
     }
