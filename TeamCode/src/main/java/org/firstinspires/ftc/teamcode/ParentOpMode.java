@@ -32,25 +32,10 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import org.firstinspires.ftc.robotcore.external.hardware.camera.BuiltinCameraDirection;
-import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraCompatibilityManager;
-import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
-import org.firstinspires.ftc.robotcore.internal.usb.UsbConstants;
-import org.firstinspires.ftc.vision.VisionPortal;
-import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
-import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
-import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
-import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
-
-import java.util.List;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -115,15 +100,15 @@ public class ParentOpMode extends LinearOpMode {
 
     double PPR=28;//pulses per revolution
 
-    double pollengateop=0;
-    double pollengateCl=0.2;
+    double pollengateop=0.2;
+    double pollengateCl=0;
 
-    double nectargateop=0.07;
+    double nectargateop=0.08;
     double nectargateCl=0.0;
 
     //Flower extractor
     double flowerPowerup=0;
-    double flowerPowerdown=0.5;
+    double flowerPowerdown=0.4;
     double flowerPowerPose= flowerPowerup;
 
 
@@ -325,7 +310,8 @@ public class ParentOpMode extends LinearOpMode {
     }
 
     public void mecanumDrive(double Robotspeed,double Driveangle,double rotationspeed, double Angaleofset){
-        Driveangle = Math.toRadians(Driveangle- Angaleofset) ;
+        Driveangle = Math.toRadians(Driveangle - Angaleofset) ;
+        Driveangle = Driveangle- Math.toRadians(90) ;
 
         double vlf =(Robotspeed * Math.cos(Driveangle + (Math.PI / 4)) + rotationspeed);
         double vlb =(Robotspeed * Math.sin(Driveangle + (Math.PI / 4)) + rotationspeed);
@@ -336,6 +322,9 @@ public class ParentOpMode extends LinearOpMode {
         leftfrunt.setPower(vlf);
         rightBack.setPower(vrb);
         rightFront.setPower(vrf);
+
+        telemetry.addData("drive angel",Math.toDegrees(Driveangle));
+
     }
 
    public void manuwalMecanumDerive()
@@ -343,6 +332,7 @@ public class ParentOpMode extends LinearOpMode {
 
         double thumstikspeed= Math.hypot(left_sticky_y(),left_sticky_x());
         double thumsyikangle= Math.atan2(left_sticky_y(),left_sticky_x());
+        thumsyikangle = Math.toDegrees(thumsyikangle);
         double rotashonhi= right_sticky_x();
 
         mecanumDrive(thumstikspeed,thumsyikangle,rotashonhi,headinghi);
@@ -391,9 +381,10 @@ public class ParentOpMode extends LinearOpMode {
 
         telemetry.addData("n velocity", nectar_shooter.getVelocity());
         telemetry.addData("n target velocity", nectartargetVelocity);
-        telemetry.addData("n RPM", pRPM);
-        telemetry.addData("n Target RPM", pTargetRPM);
+        telemetry.addData("n RPM", nRPM);
+        telemetry.addData("n Target RPM", nTargetRPM);
     }
+
     public void intakeBoss(){
         if(intakeButton()&&ballcount<4){
             intake.setPower(speedintake);
@@ -434,7 +425,7 @@ public class ParentOpMode extends LinearOpMode {
         }
 
         flowerExtracterL.setPosition(flowerPowerPose);
-
+        flowerExtracterR.setPosition(flowerPowerPose);
     }
 
 
@@ -532,7 +523,8 @@ public class ParentOpMode extends LinearOpMode {
         }
     }
 
-    public void moveterack(){
+    public void movetracking(){
+
         pose2D = pinpoint.getPosition();
         robotwhy = pose2D.getY(DistanceUnit.INCH);
         robotx = pose2D.getX(DistanceUnit.INCH);
