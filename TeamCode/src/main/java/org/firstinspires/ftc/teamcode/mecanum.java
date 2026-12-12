@@ -43,6 +43,7 @@ public class mecanum extends ParentOpMode {
 
         // Init loop - optional
         while(opModeInInit()){
+            flower_leever(flowerPowerup);
             // Code in here will loop continuously until OpMode is started
         }
 
@@ -62,7 +63,7 @@ public class mecanum extends ParentOpMode {
             intakeBoss();
             RunShoter();
             launchr();
-            flower_leever();
+            flower_teleop();
 
             checkEmergencyStop(); // Stops motors and Terminates if buttons are pressed
 

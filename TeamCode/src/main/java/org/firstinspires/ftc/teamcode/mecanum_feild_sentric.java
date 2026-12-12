@@ -44,6 +44,7 @@ public class mecanum_feild_sentric extends ParentOpMode {
         // Init loop - optional
         while(opModeInInit()){
             // Code in here will loop continuously until OpMode is started
+            flower_leever(flowerPowerup);
         }
 
         // Wait for the game to start (driver presses PLAY) - May not be needed if using an init Loop
@@ -64,7 +65,7 @@ public class mecanum_feild_sentric extends ParentOpMode {
             intakeBoss();
             RunShoter();
             launchr();
-            flower_leever();
+            flower_teleop();
 
             checkEmergencyStop(); // Stops motors and Terminates if buttons are pressed
 

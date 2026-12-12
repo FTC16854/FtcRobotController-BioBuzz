@@ -95,9 +95,12 @@ public class ParentOpMode extends LinearOpMode {
     //put global variables here...
 
     //Shooter Variables
-    double pollentargetVelocity =1000;//pulses per second
-    double nectartargetVelocity=1000;
-
+    boolean pollenflywheeltoggle=false;
+    boolean nectarflywheeltoggle=false;
+    double pollentargetVelocity =1175;//pulses per second
+    double nectartargetVelocity=1230;
+    double pollentargetmaxdifrents=20;
+    double nectartargetmaxdifrents=20;
     double PPR=28;//pulses per revolution
 
     double pollengateop=0.2;
@@ -113,7 +116,7 @@ public class ParentOpMode extends LinearOpMode {
 
 
     //Intake
-    double speedintake=0.7;
+    double speedintake=1;
     double reversspeedintske=0.2;
     // Ball Counter
     public ElapsedTime ballCountTimer = new ElapsedTime();
@@ -134,7 +137,7 @@ public class ParentOpMode extends LinearOpMode {
     double red= 0.288;
     double yellow= 0.388;
     double orange= 0.333;
-    double violet= 0.722;
+    double violet= 0.711;
     double white = 1.0;
     double off = 0.0;
     public void initialize(){
@@ -211,6 +214,7 @@ public class ParentOpMode extends LinearOpMode {
 
         // Init loop - optional
         while(opModeInInit()){
+           flower_leever(flowerPowerup);
             // Code in here will loop continuously until OpMode is started
         }
 
@@ -260,23 +264,23 @@ public class ParentOpMode extends LinearOpMode {
     }
 
     public boolean IMU_reset_button(){return gamepad1.back;}
-    public boolean couterresetbutton(){return gamepad1.left_stick_button;}
+    public boolean couterresetbutton(){return gamepad1.left_stick_button|| gamepad2.left_stick_button;}
     public boolean pollenFlywheelButton(){
-        return gamepad1.x;
+        return gamepad2.bWasPressed();
     }
     public boolean nectarFlywheelButton(){
-        return gamepad1.b;
+        return gamepad2.xWasPressed();
     }
-    public boolean pollenShooterSpeedUpButton(){return gamepad1.dpad_up;}
-    public boolean nectarShooterSpeedUpButton(){return gamepad1.dpad_right;}
-    public boolean pollenShooterSlowDownButton(){return gamepad1.dpad_down;}
-    public boolean nectarShooterSlowDownButton(){return gamepad1.dpad_left;}
+    public boolean pollenShooterSpeedUpButton(){return gamepad2.dpad_up;}
+    public boolean nectarShooterSpeedUpButton(){return gamepad2.dpad_right;}
+    public boolean pollenShooterSlowDownButton(){return gamepad2.dpad_down;}
+    public boolean nectarShooterSlowDownButton(){return gamepad2.dpad_left;}
     public boolean intakeButton(){return gamepad1.right_trigger_pressed;}
     public boolean intakeButtonrevers(){return gamepad1.left_trigger_pressed;}
-    public boolean pollenBallloderButton(){return gamepad1.right_bumper;}
-    public boolean nectarBallloderButton(){return gamepad1.left_bumper;}
-    public boolean flower_upbutton(){return gamepad2.dpad_up;}
-    public boolean flower_downbutton(){return gamepad2.dpad_down;}
+    public boolean pollenGateButton(){return gamepad2.right_bumper;}
+    public boolean nectarGateButton(){return gamepad2.left_bumper;}
+    public boolean flower_upbutton(){return gamepad1.dpad_up;}
+    public boolean flower_downbutton(){return gamepad1.dpad_down;}
 
     /****************************/
     // Emergency Stop Functions
@@ -311,7 +315,7 @@ public class ParentOpMode extends LinearOpMode {
 
     public void mecanumDrive(double Robotspeed,double Driveangle,double rotationspeed, double Angaleofset){
         Driveangle = Math.toRadians(Driveangle - Angaleofset) ;
-        Driveangle = Driveangle- Math.toRadians(90) ;
+        Driveangle = Driveangle - Math.toRadians(90) ;
 
         double vlf =(Robotspeed * Math.cos(Driveangle + (Math.PI / 4)) + rotationspeed);
         double vlb =(Robotspeed * Math.sin(Driveangle + (Math.PI / 4)) + rotationspeed);
@@ -349,13 +353,20 @@ public class ParentOpMode extends LinearOpMode {
 
         double nTargetRPM = ((nectartargetVelocity) / (PPR)) * (60);
         double nRPM = ((nectar_shooter.getVelocity()) / (PPR)) * (60);
+        if (pollenFlywheelButton()){
+            pollenflywheeltoggle=!pollenflywheeltoggle;
+        }
+        if (nectarFlywheelButton()){
+            nectarflywheeltoggle=!nectarflywheeltoggle;
+        }
 
-        if (pollenFlywheelButton()) {
+
+        if (pollenflywheeltoggle) {
             pollen_shoooter.setVelocity(pollentargetVelocity);
         } else {
             pollen_shoooter.setVelocity(0);
         }
-        if (nectarFlywheelButton()) {
+        if (nectarflywheeltoggle) {
             nectar_shooter.setVelocity(nectartargetVelocity);
         } else {
             nectar_shooter.setVelocity(0);
@@ -384,6 +395,36 @@ public class ParentOpMode extends LinearOpMode {
         telemetry.addData("n RPM", nRPM);
         telemetry.addData("n Target RPM", nTargetRPM);
     }
+    public void launchr(){
+        if (pollenGateButton()&& pollenvolcityinrange()){
+            pollenGate.setPosition(pollengateop);
+        }
+        else {
+            pollenGate.setPosition(pollengateCl);
+        }
+        if (nectarGateButton()&& Nectarvolcityinrange()){
+            nectarGate.setPosition(nectargateop);
+        }
+        else {
+            nectarGate.setPosition(nectargateCl);
+        }
+    }
+    public boolean pollenvolcityinrange(){
+        if ((pollen_shoooter.getVelocity()<pollentargetVelocity+pollentargetmaxdifrents) && (pollen_shoooter.getVelocity()>pollentargetVelocity-pollentargetmaxdifrents)){
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
+    public boolean Nectarvolcityinrange(){
+        if ((nectar_shooter.getVelocity()<nectartargetVelocity+nectartargetmaxdifrents) && (nectar_shooter.getVelocity()>nectartargetVelocity-nectartargetmaxdifrents)){
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
 
     public void intakeBoss(){
         if(intakeButton()&&ballcount<4){
@@ -400,22 +441,9 @@ public class ParentOpMode extends LinearOpMode {
 
     }
 
-    public void launchr(){
-        if (pollenBallloderButton()){
-            pollenGate.setPosition(pollengateop);
-        }
-        else {
-            pollenGate.setPosition(pollengateCl);
-        }
-        if (nectarBallloderButton()){
-            nectarGate.setPosition(nectargateop);
-        }
-        else {
-            nectarGate.setPosition(nectargateCl);
-        }
-    }
 
-    public void flower_leever(){
+
+    public void flower_teleop(){
 
         if (flower_upbutton()) {
             flowerPowerPose=flowerPowerup;
@@ -427,7 +455,12 @@ public class ParentOpMode extends LinearOpMode {
         flowerExtracterL.setPosition(flowerPowerPose);
         flowerExtracterR.setPosition(flowerPowerPose);
     }
+    public void flower_leever(double flowerPowerwater){
+        flowerPowerPose=flowerPowerwater;
 
+        flowerExtracterL.setPosition(flowerPowerPose);
+        flowerExtracterR.setPosition(flowerPowerPose);
+    }
 
 
     public void BallCounter(){
@@ -524,7 +557,7 @@ public class ParentOpMode extends LinearOpMode {
     }
 
     public void movetracking(){
-
+        pinpoint.update();
         pose2D = pinpoint.getPosition();
         robotwhy = pose2D.getY(DistanceUnit.INCH);
         robotx = pose2D.getX(DistanceUnit.INCH);
