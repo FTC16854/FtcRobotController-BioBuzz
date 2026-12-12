@@ -56,7 +56,7 @@ public class mecanum extends ParentOpMode {
         while (opModeIsActive()) {
 
             manuwalMecanumDerive();
-            resetIMU_manual();
+            resetIMU_heading_manual();
 
             BallCounter();
             collercount();

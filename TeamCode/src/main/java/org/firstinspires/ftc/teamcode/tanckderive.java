@@ -29,15 +29,7 @@
 
 package org.firstinspires.ftc.teamcode;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.CRServo;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.DigitalChannel;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 
 @TeleOp(name="tanck drive", group="Linear Opmode")
@@ -64,7 +56,7 @@ public class tanckderive extends ParentOpMode {
         while (opModeIsActive()) {
 
             tankdrive(left_sticky_y(),right_sticky_y());
-            resetIMU_manual();
+            resetIMU_heading_manual();
 
             BallCounter();
             collercount();

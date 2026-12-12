@@ -130,6 +130,7 @@ public class ParentOpMode extends LinearOpMode {
     double robotwhy=0;
     double robotx=0;
     double headinghi=0;
+    double headinghiOffset = 0;
 
     //light colors
     double blue= 0.611;
@@ -263,7 +264,7 @@ public class ParentOpMode extends LinearOpMode {
 
     }
 
-    public boolean IMU_reset_button(){return gamepad1.back;}
+    public boolean IMU_heading_reset_button(){return gamepad1.back;}
     public boolean couterresetbutton(){return gamepad1.left_stick_button|| gamepad2.left_stick_button;}
     public boolean pollenFlywheelButton(){
         return gamepad2.bWasPressed();
@@ -546,13 +547,16 @@ public class ParentOpMode extends LinearOpMode {
 
     }
 
-    public void resetIMU(){
+    public void recalibrateIMU(){
         pinpoint.recalibrateIMU();
     }
 
-    public void resetIMU_manual(){
-        if(IMU_reset_button()){
-            resetIMU();
+    public void resetHeadingOffset(){
+        headinghiOffset = headinghi;
+    }
+    public void resetIMU_heading_manual(){
+        if(IMU_heading_reset_button()){
+            resetHeadingOffset();
         }
     }
 
@@ -561,7 +565,7 @@ public class ParentOpMode extends LinearOpMode {
         pose2D = pinpoint.getPosition();
         robotwhy = pose2D.getY(DistanceUnit.INCH);
         robotx = pose2D.getX(DistanceUnit.INCH);
-        headinghi = pose2D.getHeading(AngleUnit.DEGREES);
+        headinghi = pose2D.getHeading(AngleUnit.DEGREES) - headinghiOffset;
 
         telemetry.addData("robotx cordnets", robotx);
         telemetry.addData("robotwhy",robotwhy);
