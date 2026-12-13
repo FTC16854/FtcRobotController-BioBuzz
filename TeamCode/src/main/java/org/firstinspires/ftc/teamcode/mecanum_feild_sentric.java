@@ -61,7 +61,7 @@ public class mecanum_feild_sentric extends ParentOpMode {
             resetIMU_heading_manual();
 
             BallCounter();
-            collercount();
+            runTinyLight();
             intakeBoss();
             RunShoter();
             launchr();

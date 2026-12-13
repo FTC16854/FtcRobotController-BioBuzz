@@ -59,7 +59,7 @@ public class tanckderive extends ParentOpMode {
             resetIMU_heading_manual();
 
             BallCounter();
-            collercount();
+            runTinyLight();
             intakeBoss();
             RunShoter();
             launchr();

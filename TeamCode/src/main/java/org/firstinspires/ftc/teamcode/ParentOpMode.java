@@ -97,7 +97,7 @@ public class ParentOpMode extends LinearOpMode {
     //Shooter Variables
     boolean pollenflywheeltoggle=false;
     boolean nectarflywheeltoggle=false;
-    double pollentargetVelocity =1175;//pulses per second
+    double pollentargetVelocity =1150 ;//pulses per second //1175
     double nectartargetVelocity=1230;
     double pollentargetmaxdifrents=20;
     double nectartargetmaxdifrents=20;
@@ -314,6 +314,8 @@ public class ParentOpMode extends LinearOpMode {
             tankdrive(0,0);
     }
 
+
+
     public void mecanumDrive(double Robotspeed,double Driveangle,double rotationspeed, double Angaleofset){
         Driveangle = Math.toRadians(Driveangle - Angaleofset) ;
         Driveangle = Driveangle - Math.toRadians(90) ;
@@ -343,6 +345,14 @@ public class ParentOpMode extends LinearOpMode {
         mecanumDrive(thumstikspeed,thumsyikangle,rotashonhi,headinghi);
 
     }
+
+    public void autoDrive(double direction, double speed, long time){
+        mecanumDrive(speed, direction, 0, 0);
+        sleep(time);
+        stopDrive();
+    }
+
+
 
 
     /*****************************/
@@ -426,6 +436,23 @@ public class ParentOpMode extends LinearOpMode {
             return false;
         }
     }
+
+    public void autoPollenShoooterFlywheel(double speed){
+        pollen_shoooter.setVelocity(speed);
+    }
+
+    public void setPollenGate(double gate_pose){
+        pollenGate.setPosition(gate_pose);
+    }
+
+    public void autopollen(long shootTime){
+        autoPollenShoooterFlywheel(pollentargetVelocity);
+        sleep(5000);
+        setPollenGate(pollengateop);
+        sleep(shootTime);
+        autoPollenShoooterFlywheel(0);
+    }
+
 
     public void intakeBoss(){
         if(intakeButton()&&ballcount<4){
@@ -576,16 +603,20 @@ public class ParentOpMode extends LinearOpMode {
     public void Tinylightcoller(double lightcoller){
 
         tinylight.setPosition(lightcoller);
+
     }
 
 
-   public void collercount(){
+   public void runTinyLight(){
 
-    if (ballcount==0){
-        Tinylightcoller(green);
+    if ((nectarflywheeltoggle || pollenflywheeltoggle) == true) {
+       Tinylightcoller(blue);
+    }
+    else if (ballcount==0){
+        Tinylightcoller(off);
     }
     else if (ballcount==1) {
-        Tinylightcoller(blue);}
+        Tinylightcoller(green);}
     else if (ballcount==2) {
         Tinylightcoller(yellow);
     }
@@ -599,6 +630,8 @@ public class ParentOpMode extends LinearOpMode {
         Tinylightcoller(violet);
     }
    }
+
+
 
 
 
