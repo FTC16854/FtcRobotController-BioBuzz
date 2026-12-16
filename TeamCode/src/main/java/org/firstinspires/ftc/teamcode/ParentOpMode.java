@@ -37,6 +37,7 @@ import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
+import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -93,6 +94,13 @@ public class ParentOpMode extends LinearOpMode {
 
     //Other Global Variables
     //put global variables here...
+
+    //haptic vibes
+    Gamepad.RumbleEffect effect = new Gamepad.RumbleEffect.Builder()    //NEED TO FINISH
+            .addStep(0.0, 1.0, 500)  //  Rumble right motor 100% for 500 mSec
+           .addStep(1.0, 0.0, 250)  //  Rumble left motor 100% for 250 mSec
+            .build();
+
 
     //Shooter Variables
     boolean pollenflywheeltoggle=false;
@@ -252,9 +260,6 @@ public class ParentOpMode extends LinearOpMode {
     public double left_sticky_y() { return -gamepad1.left_stick_y;}
     public double right_sticky_x() {return gamepad1.right_stick_x;}
     public double right_sticky_y() {return -gamepad1.right_stick_y;}
-
-
-
 
 
     // Buttons
@@ -427,6 +432,14 @@ public class ParentOpMode extends LinearOpMode {
         }
     }
 
+    public void haptic_vibe(){
+        gamepad2.rumbleBlips(45);
+
+
+
+    }
+
+    //Intake stuff
     public void intakeBoss(){
         if(intakeButton()&&ballcount<4){
             intake.setPower(speedintake);
