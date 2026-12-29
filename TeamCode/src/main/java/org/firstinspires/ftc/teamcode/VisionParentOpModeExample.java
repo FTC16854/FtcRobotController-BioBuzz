@@ -263,6 +263,10 @@ public class VisionParentOpModeExample extends ParentOpMode {
 //        }
 //    }
 
+    public void manuwall_tardget_hive(){
+
+    }
+
     public void targetHive(){
         List<AprilTagDetection> currentDetections = aprilTag.getDetections();
 
@@ -286,10 +290,12 @@ public class VisionParentOpModeExample extends ParentOpMode {
                     if (detection.ftcPose.bearing > 5 || detection.ftcPose.bearing < -5) {
                         if (detection.ftcPose.bearing > 0) {
                             // Rotate
+                            mecanumDrive(0,0,0.6,0);
                             //autoHolonomicFieldCentric(0, 0, -0.5);
                         } else {
                             // Rotate the other way
                             //autoHolonomicFieldCentric(0, 0, 0.5);
+                            mecanumDrive(0,0,-0.6,0);
                         }
                     }
                 }

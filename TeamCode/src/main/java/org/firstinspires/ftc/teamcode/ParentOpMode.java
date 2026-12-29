@@ -276,6 +276,8 @@ public class ParentOpMode extends LinearOpMode {
     public boolean nectarShooterSpeedUpButton(){return gamepad2.dpad_right;}
     public boolean pollenShooterSlowDownButton(){return gamepad2.dpad_down;}
     public boolean nectarShooterSlowDownButton(){return gamepad2.dpad_left;}
+
+    public boolean aimbotbutton(){return gamepad1.right_stick_button;}
     public boolean intakeButton(){return gamepad1.right_trigger_pressed;}
     public boolean intakeButtonrevers(){return gamepad1.left_trigger_pressed;}
     public boolean pollenGateButton(){return gamepad2.right_bumper;}
@@ -331,7 +333,6 @@ public class ParentOpMode extends LinearOpMode {
         rightFront.setPower(vrf);
 
         telemetry.addData("drive angel",Math.toDegrees(Driveangle));
-
     }
 
    public void manuwalMecanumDerive()
