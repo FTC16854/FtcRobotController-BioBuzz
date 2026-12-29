@@ -36,24 +36,14 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.BuiltinCameraDirection;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
-import android.util.Size;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import org.firstinspires.ftc.robotcore.external.hardware.camera.BuiltinCameraDirection;
-import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraCompatibilityManager;
-import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
-import org.firstinspires.ftc.robotcore.internal.usb.UsbConstants;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 
-import java.sql.Array;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 /*
  * This OpMode illustrates the basics of AprilTag recognition and pose estimation,
@@ -81,7 +71,7 @@ import java.util.Objects;
  */
 @TeleOp(name = "Concept: AprilTag", group = "Concept")
 @Disabled
-public class VisionParentOpModeExample extends ParentOpMode {
+public class VisionParentOpMode extends ParentOpMode {
 
     private static final boolean USE_WEBCAM = true;  // true for webcam, false for phone camera
 
@@ -263,8 +253,12 @@ public class VisionParentOpModeExample extends ParentOpMode {
 //        }
 //    }
 
-    public void manuwall_tardget_hive(){
-
+    public void manuwall_tardget_hive_drive(){
+        if (aimbotbutton()){
+            targetHive();
+            autoaimecanum();
+        }
+        else {manuwalMecanumDerive();}
     }
 
     public void targetHive(){
@@ -290,13 +284,18 @@ public class VisionParentOpModeExample extends ParentOpMode {
                     if (detection.ftcPose.bearing > 5 || detection.ftcPose.bearing < -5) {
                         if (detection.ftcPose.bearing > 0) {
                             // Rotate
-                            mecanumDrive(0,0,0.6,0);
+//                            mecanumDrive(0,0,-0.4,0);
                             //autoHolonomicFieldCentric(0, 0, -0.5);
+                            speedroll = -0.2;
                         } else {
+                            speedroll = 0.2;
                             // Rotate the other way
                             //autoHolonomicFieldCentric(0, 0, 0.5);
-                            mecanumDrive(0,0,-0.6,0);
+//                            mecanumDrive(0,0,0.4,0);
                         }
+                    }
+                    else {
+                        speedroll = 0;
                     }
                 }
 
@@ -334,6 +333,15 @@ public class VisionParentOpModeExample extends ParentOpMode {
     public void setTargetClusters(String allianceColor){
         //if blue: add blue hive clusters to targetClusters, else: add red hive clusters to targetClusters
 //        targetClusters.add("Cluster Name");
+
+        if (allianceColor.equals("blue")){
+            targetClusters.add("BLUE SCORING");
+            targetClusters.add("BLUE AUDIENCE");
+        }
+        if (allianceColor.equals("red")){
+            targetClusters.add("RED SCORING");
+            targetClusters.add("RED AUDIENCE");
+        }
         // Names according to Google:
         //"RED SCORING"
         //"BLUE SCORING"

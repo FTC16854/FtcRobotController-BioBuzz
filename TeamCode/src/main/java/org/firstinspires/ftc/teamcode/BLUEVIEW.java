@@ -32,13 +32,13 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 
-@TeleOp(name="felld vigen", group="Linear Opmode")
+@TeleOp(name="BLUEY", group="Linear Opmode")
 //@Disabled
-public class vigenfelldsentericmucanum extends VisionParentOpModeExample {
+public class BLUEVIEW extends VisionParentOpMode {
 
     @Override
     public void runOpMode() {
-
+        setTargetClusters("blue");
         initialize();
         initAprilTag();
 
@@ -57,11 +57,11 @@ public class vigenfelldsentericmucanum extends VisionParentOpModeExample {
         while (opModeIsActive()) {
 
             telemetryAprilTag();
-
+            manuwall_tardget_hive_drive();
 
             movetracking();
 
-            manuwalMecanumDerive();
+
             resetIMU_heading_manual();
 
             BallCounter();

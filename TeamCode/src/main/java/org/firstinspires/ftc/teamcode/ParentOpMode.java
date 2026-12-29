@@ -37,6 +37,8 @@ import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
+
+import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -94,6 +96,16 @@ public class ParentOpMode extends LinearOpMode {
     //Other Global Variables
     //put global variables here...
 
+    //haptic vibes
+    Gamepad.RumbleEffect effect = new Gamepad.RumbleEffect.Builder()    //NEED TO FINISH
+            .addStep(0.0, 1.0, 250)  //  Rumble right motor 100% for 500 mSec
+           .addStep(1.0, 0.0, 250)  //  Rumble left motor 100% for 250 mSec
+            .build();
+    Gamepad.RumbleEffect Nectareffect = new Gamepad.RumbleEffect.Builder()    //NEED TO FINISH
+            .addStep(0.0, 1.0, 800)  //  Rumble right motor 100% for 500 mSec
+            .addStep(1.0, 0.0, 800)  //  Rumble left motor 100% for 250 mSec
+            .build();
+
     //Shooter Variables
     boolean pollenflywheeltoggle=false;
     boolean nectarflywheeltoggle=false;
@@ -131,6 +143,7 @@ public class ParentOpMode extends LinearOpMode {
     double robotx=0;
     double headinghi=0;
     double headinghiOffset = 0;
+    double speedroll = 0.2;
 
     //light colors
     double blue= 0.611;
@@ -138,9 +151,11 @@ public class ParentOpMode extends LinearOpMode {
     double red= 0.288;
     double yellow= 0.388;
     double orange= 0.333;
-    double violet= 0.711;
+    double violet= 0.701;
     double white = 1.0;
     double off = 0.0;
+
+
     public void initialize(){
         // Initialize the hardware variables. Note that the strings used here as parameters
         // to 'get' must correspond to the names assigned during the robot configuration
@@ -316,8 +331,6 @@ public class ParentOpMode extends LinearOpMode {
             tankdrive(0,0);
     }
 
-
-
     public void mecanumDrive(double Robotspeed,double Driveangle,double rotationspeed, double Angaleofset){
         Driveangle = Math.toRadians(Driveangle - Angaleofset) ;
         Driveangle = Driveangle - Math.toRadians(90) ;
@@ -344,6 +357,17 @@ public class ParentOpMode extends LinearOpMode {
         double rotashonhi= right_sticky_x();
 
         mecanumDrive(thumstikspeed,thumsyikangle,rotashonhi,headinghi);
+
+    }
+
+    public void autoaimecanum() {
+
+        double thumstikspeed = Math.hypot(left_sticky_y(), left_sticky_x());
+        double thumsyikangle = Math.atan2(left_sticky_y(), left_sticky_x());
+        thumsyikangle = Math.toDegrees(thumsyikangle);
+        double rotashonhi = speedroll;
+
+        mecanumDrive(thumstikspeed, thumsyikangle, rotashonhi, headinghi);
 
     }
 
@@ -438,6 +462,18 @@ public class ParentOpMode extends LinearOpMode {
         }
     }
 
+    public void haptic_vibe(){
+        //gamepad2.rumbleBlips(45);
+        if ((pollen_shoooter.getVelocity()>6) && (!gamepad2.isRumbling())) {
+            gamepad2.runRumbleEffect(effect);
+        }
+        if ((nectar_shooter.getVelocity()>6) && (!gamepad2.isRumbling())){
+            gamepad2.runRumbleEffect(Nectareffect);
+            }
+        if ((ballcount==1) && (!gamepad1.isRumbling())) {
+            gamepad1.rumbleBlips(1);
+        }
+    }
     public void autoPollenShoooterFlywheel(double speed){
         pollen_shoooter.setVelocity(speed);
     }
@@ -631,8 +667,6 @@ public class ParentOpMode extends LinearOpMode {
         Tinylightcoller(violet);
     }
    }
-
-
 
 
 

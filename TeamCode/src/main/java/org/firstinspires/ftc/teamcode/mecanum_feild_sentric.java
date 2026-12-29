@@ -30,6 +30,7 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.Gamepad;
 
 
 @TeleOp(name="mecanum feild", group="Linear Opmode")
@@ -59,7 +60,7 @@ public class mecanum_feild_sentric extends ParentOpMode {
 
             manuwalMecanumDerive();
             resetIMU_heading_manual();
-
+            haptic_vibe();
             BallCounter();
             runTinyLight();
             intakeBoss();
