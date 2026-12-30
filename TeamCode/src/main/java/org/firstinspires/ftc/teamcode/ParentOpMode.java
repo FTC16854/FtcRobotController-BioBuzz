@@ -143,7 +143,10 @@ public class ParentOpMode extends LinearOpMode {
     double robotx=0;
     double headinghi=0;
     double headinghiOffset = 0;
-    double speedroll = 0.2;
+
+    double terspeed=0.2;
+    double speedroll=terspeed;
+
 
     //light colors
     double blue= 0.611;

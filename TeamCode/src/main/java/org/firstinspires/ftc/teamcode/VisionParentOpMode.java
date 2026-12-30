@@ -281,14 +281,14 @@ public class VisionParentOpMode extends ParentOpMode {
                 AprilTagClusterDetection clusterDet = (AprilTagClusterDetection) detection;
 
                 if(targetClusters.contains(clusterDet.metadata.name)){
-                    if (detection.ftcPose.bearing > 5 || detection.ftcPose.bearing < -5) {
+                    if ((detection.ftcPose.bearing > 5 || detection.ftcPose.bearing < -5) &&Math.abs(detection.ftcPose.roll)< 60 ) {
                         if (detection.ftcPose.bearing > 0) {
                             // Rotate
 //                            mecanumDrive(0,0,-0.4,0);
                             //autoHolonomicFieldCentric(0, 0, -0.5);
-                            speedroll = -0.2;
+                            speedroll = -terspeed;
                         } else {
-                            speedroll = 0.2;
+                            speedroll = terspeed;
                             // Rotate the other way
                             //autoHolonomicFieldCentric(0, 0, 0.5);
 //                            mecanumDrive(0,0,0.4,0);
